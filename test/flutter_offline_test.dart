@@ -4,7 +4,6 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_offline/flutter_offline.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:network_info_plus/network_info_plus.dart' as wifi;
 
 void main() {
   group('Test UI Widget', () {
@@ -22,7 +21,6 @@ void main() {
         home: OfflineBuilder.initialize(
           connectivityService:
               TestConnectivityService([ConnectivityResult.none]),
-          wifiInfo: TestNetworkInfoService(),
           connectivityBuilder: (_, __, Widget child) => child,
           builder: (BuildContext context) => const Text('builder_result'),
         ),
@@ -36,7 +34,6 @@ void main() {
         home: OfflineBuilder.initialize(
           connectivityService:
               TestConnectivityService([ConnectivityResult.none]),
-          wifiInfo: TestNetworkInfoService(),
           connectivityBuilder: (_, __, Widget child) => child,
           child: const Text('child_result'),
         ),
@@ -52,7 +49,6 @@ void main() {
         OfflineBuilder.initialize(
           connectivityService:
               TestConnectivityService([ConnectivityResult.none]),
-          wifiInfo: TestNetworkInfoService(),
           connectivityBuilder: (_, __, Widget child) => child,
           builder: (BuildContext context) => const Text('builder_result'),
           child: const Text('child_result'),
@@ -65,7 +61,6 @@ void main() {
         OfflineBuilder.initialize(
           connectivityService:
               TestConnectivityService([ConnectivityResult.none]),
-          wifiInfo: TestNetworkInfoService(),
           connectivityBuilder: (_, __, Widget child) => child,
         );
       }, throwsAssertionError);
@@ -78,7 +73,6 @@ void main() {
         home: OfflineBuilder.initialize(
           connectivityService:
               TestConnectivityService([ConnectivityResult.none]),
-          wifiInfo: TestNetworkInfoService(),
           // CAMBIADO: Ahora usa OfflineBuilderResult en lugar de ConnectivityResult
           connectivityBuilder: (_, OfflineBuilderResult result, __) =>
               Text('${result.connectivityResult}'),
@@ -94,7 +88,6 @@ void main() {
         home: OfflineBuilder.initialize(
           connectivityService:
               TestConnectivityService([ConnectivityResult.mobile]),
-          wifiInfo: TestNetworkInfoService(),
           // CAMBIADO: Ahora usa OfflineBuilderResult en lugar de ConnectivityResult
           connectivityBuilder: (_, OfflineBuilderResult result, __) =>
               Text('${result.connectivityResult}'),
@@ -113,7 +106,6 @@ void main() {
       await tester.pumpWidget(MaterialApp(
         home: OfflineBuilder.initialize(
           connectivityService: service,
-          wifiInfo: TestNetworkInfoService(),
           // CAMBIADO: Ahora usa OfflineBuilderResult en lugar de ConnectivityResult
           connectivityBuilder: (_, OfflineBuilderResult result, __) =>
               Text('${result.connectivityResult}'),
@@ -135,7 +127,6 @@ void main() {
       await tester.pumpWidget(MaterialApp(
         home: OfflineBuilder.initialize(
           connectivityService: service,
-          wifiInfo: TestNetworkInfoService(),
           // CAMBIADO: Ahora usa OfflineBuilderResult en lugar de ConnectivityResult
           connectivityBuilder: (_, OfflineBuilderResult result, __) =>
               Text('${result.connectivityResult}'),
@@ -159,7 +150,6 @@ void main() {
       await tester.pumpWidget(MaterialApp(
         home: OfflineBuilder.initialize(
           connectivityService: service,
-          wifiInfo: TestNetworkInfoService(),
           debounceDuration: debounceDuration,
           // CAMBIADO: Ahora usa OfflineBuilderResult en lugar de ConnectivityResult
           connectivityBuilder: (_, OfflineBuilderResult result, __) =>
@@ -188,7 +178,6 @@ void main() {
       await tester.pumpWidget(MaterialApp(
         home: OfflineBuilder.initialize(
           connectivityService: service,
-          wifiInfo: TestNetworkInfoService(),
           debounceDuration: debounceDuration,
           // CAMBIADO: Ahora usa OfflineBuilderResult en lugar de ConnectivityResult
           connectivityBuilder: (_, OfflineBuilderResult result, __) =>
@@ -219,7 +208,6 @@ void main() {
       await tester.pumpWidget(MaterialApp(
         home: OfflineBuilder.initialize(
           connectivityService: service,
-          wifiInfo: TestNetworkInfoService(),
           // CAMBIADO: Ahora usa OfflineBuilderResult en lugar de ConnectivityResult
           connectivityBuilder: (_, OfflineBuilderResult result, __) =>
               Text('${result.connectivityResult}'),
@@ -242,7 +230,6 @@ void main() {
       await tester.pumpWidget(MaterialApp(
         home: OfflineBuilder.initialize(
           connectivityService: service,
-          wifiInfo: TestNetworkInfoService(),
           // CAMBIADO: Ahora usa OfflineBuilderResult en lugar de ConnectivityResult
           connectivityBuilder: (_, OfflineBuilderResult result, __) =>
               Text('${result.connectivityResult}'),
@@ -291,38 +278,4 @@ class TestConnectivityService implements Connectivity {
   Future<List<ConnectivityResult>> checkConnectivity() {
     return Future.delayed(Duration.zero, () => initialConnection!);
   }
-}
-
-class TestNetworkInfoService implements wifi.NetworkInfo {
-  TestNetworkInfoService();
-
-  @override
-  Future<String?> getWifiIP() async => '127.0.0.1';
-
-  @override
-  Future<String?> getWifiName() async => 'Localhost';
-
-  // REMOVIDO: Este método ya no existe en la nueva interfaz
-  // Future<wifi.LocationAuthorizationStatus> getLocationServiceAuthorization() async =>
-  //     wifi.LocationAuthorizationStatus.authorizedAlways;
-
-  @override
-  Future<String?> getWifiBSSID() async => '';
-
-  // REMOVIDO: Este método ya no existe en la nueva interfaz
-  // Future<wifi.LocationAuthorizationStatus> requestLocationServiceAuthorization(
-  //         {bool requestAlwaysLocationUsage = false}) =>
-  //     getLocationServiceAuthorization();
-
-  @override
-  Future<String?> getWifiBroadcast() async => '127.0.0.255';
-
-  @override
-  Future<String?> getWifiGatewayIP() async => '127.0.0.0';
-
-  @override
-  Future<String?> getWifiIPv6() async => '2002:7f00:0001:0:0:0:0:0';
-
-  @override
-  Future<String?> getWifiSubmask() async => '255.255.255.0';
 }

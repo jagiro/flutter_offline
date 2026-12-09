@@ -4,7 +4,6 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_offline/src/utils.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
-import 'package:network_info_plus/network_info_plus.dart';
 
 const kOfflineDebounceDuration = Duration(seconds: 3);
 
@@ -28,7 +27,6 @@ class OfflineBuilder extends StatefulWidget {
       key: key,
       connectivityBuilder: connectivityBuilder,
       connectivityService: Connectivity(),
-      wifiInfo: NetworkInfo(),
       debounceDuration: debounceDuration,
       builder: builder,
       errorBuilder: errorBuilder,
@@ -45,7 +43,6 @@ class OfflineBuilder extends StatefulWidget {
     Key? key,
     required this.connectivityBuilder,
     required this.connectivityService,
-    required this.wifiInfo,
     this.debounceDuration = kOfflineDebounceDuration,
     this.builder,
     this.errorBuilder,
@@ -62,8 +59,6 @@ class OfflineBuilder extends StatefulWidget {
 
   /// Override connectivity service used for testing
   final Connectivity connectivityService;
-
-  final NetworkInfo wifiInfo;
 
   /// Debounce duration from epileptic network situations
   final Duration debounceDuration;
